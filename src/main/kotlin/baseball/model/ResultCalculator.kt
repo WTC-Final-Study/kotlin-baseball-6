@@ -26,8 +26,7 @@ class ResultCalculator {
         val ball = user.count { computer.contains(it) } - strike
 
         return MatchResult(
-            strike = strike,
-            ball = ball
+            mapOf(MatchType.Ball to ball, MatchType.Strike to strike)
         )
     }
 

@@ -1,9 +1,8 @@
 package baseball.model
 
 data class MatchResult(
-    val strike: Int,
-    val ball: Int
+    val result: Map<MatchType, Int>,
 ) {
-    val nothing get() = (ball + strike) == 0
-    val isEnd get() = strike == 3
+    val nothing get() = result.values.sum() == 0
+    val isEnd get() = result[MatchType.Strike] == 3
 }
