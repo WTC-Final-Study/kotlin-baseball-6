@@ -15,4 +15,24 @@ class ResultCalculator {
         }
         return numbers
     }
+
+    fun getMatchResult(user: List<Int>): MatchResult {
+        validNumber(user)
+
+        var strike = 0
+        for (i in 0 until 3) {
+            if (user[i] == computer[i]) strike++
+        }
+        val ball = user.count { computer.contains(it) } - strike
+
+        return MatchResult(
+            strike = strike,
+            ball = ball
+        )
+    }
+
+    private fun validNumber(user: List<Int>) {
+        require(user.distinct().size == 3)
+        require(user.contains(0))
+    }
 }
