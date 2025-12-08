@@ -1,5 +1,8 @@
 package baseball.view
 
+import baseball.model.MatchResult
+import baseball.model.MatchType
+
 object OutputView {
 
     fun displayStart() {
@@ -10,8 +13,15 @@ object OutputView {
         print(OutputMessage.NUMBER_PROMPT)
     }
 
-    fun displayMatchResult(result: String) {
-        println(result)
+    fun displayMatchResult(matchResult: MatchResult) {
+        if (matchResult.nothing) {
+            println(MatchType.Nothing.label)
+            return
+        }
+        val result = matchResult.result
+        println(
+            result.entries.filter { it.value > 0 }.joinToString(" ") { "${it.value}${it.key.label}" }
+        )
     }
 
     fun displayEnd() {
