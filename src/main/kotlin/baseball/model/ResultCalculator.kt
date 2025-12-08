@@ -13,6 +13,7 @@ class ResultCalculator {
                 numbers.add(randomNumber)
             }
         }
+
         return numbers
     }
 
@@ -32,6 +33,6 @@ class ResultCalculator {
 
     private fun validNumber(user: List<Int>) {
         require(user.distinct().size == 3)
-        require(user.contains(0))
+        require(!user.contains(0))
     }
 }
