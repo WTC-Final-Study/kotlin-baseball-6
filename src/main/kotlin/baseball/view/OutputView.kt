@@ -15,6 +15,9 @@ object OutputView {
         if(strike == 0 && ball == 0) println(OutputMessage.RESULT_NOTHING.toString())
         else {
             println("${ball}볼 ${strike}스트라이크")
+            if(strike == 3) {
+                println(OutputMessage.RESULT_STRIKE_OUT.toString())
+            }
         }
     }
 }
