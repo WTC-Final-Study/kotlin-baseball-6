@@ -3,7 +3,6 @@ package baseball.controller
 import baseball.constant.InputMessage
 import baseball.constant.OutputMessage
 import baseball.model.Game
-import baseball.model.GameStatus
 import baseball.util.InputValidator
 import baseball.view.InputView
 import baseball.view.OutputView
