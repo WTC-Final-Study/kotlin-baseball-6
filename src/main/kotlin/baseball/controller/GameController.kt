@@ -16,6 +16,9 @@ class GameController {
             val numbers = inputAndValidateNumbers()
             val roundResult = game.calculateNumbers(numbers)
             OutputView.printRoundResult(roundResult)
+            if(roundResult.first == 3) {
+
+            }
         }
     }
 
