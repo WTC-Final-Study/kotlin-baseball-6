@@ -12,6 +12,7 @@ class GameController {
         val game = startGame()
         val numbers = inputAndValidateNumbers()
         val roundResult = game.calculateNumbers(numbers)
+        OutputView.printRoundResult(roundResult)
     }
 
     private fun startGame(): Game {
