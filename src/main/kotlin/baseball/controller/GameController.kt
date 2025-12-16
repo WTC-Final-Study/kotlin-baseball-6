@@ -2,6 +2,7 @@ package baseball.controller
 
 import baseball.constant.OutputMessage
 import baseball.model.Game
+import baseball.util.InputValidator
 import baseball.view.InputView
 import baseball.view.OutputView
 
@@ -9,7 +10,7 @@ class GameController {
     fun run() {
         OutputView.printMessage(OutputMessage.GAME_START.toString())
         val game = startGame()
-        val numbers = inputNumbers()
+        val numbers = inputAndValidateNumbers()
     }
 
     private fun startGame(): Game {
@@ -18,8 +19,9 @@ class GameController {
         return game
     }
 
-    private fun inputNumbers(): String {
+    private fun inputAndValidateNumbers(): String {
         val numbers = InputView.inputNumbers()
+        InputValidator.validateNumbers(numbers)
         return numbers
     }
 }
