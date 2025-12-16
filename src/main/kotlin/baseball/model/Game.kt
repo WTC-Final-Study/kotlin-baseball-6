@@ -8,8 +8,8 @@ class Game() {
     fun generateNumbers() {
         numbers.clear()
         while (numbers.size < 3) {
-            val randomNumber = Randoms.pickNumberInRange(1,9)
-            if(!numbers.contains(randomNumber)) {
+            val randomNumber = Randoms.pickNumberInRange(1, 9)
+            if (!numbers.contains(randomNumber)) {
                 numbers.add(randomNumber)
             }
         }
@@ -21,8 +21,8 @@ class Game() {
 
         input.forEachIndexed { index, ch ->
             val number = ch.digitToInt()
-            if(numbers[index] == number) strike++
-            else if(numbers.contains(number)) ball++
+            if (numbers[index] == number) strike++
+            else if (numbers.contains(number)) ball++
         }
 
         return Pair(ball, strike)

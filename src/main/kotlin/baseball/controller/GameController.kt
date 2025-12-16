@@ -16,7 +16,7 @@ class GameController {
             val numbers = inputAndValidateNumbers()
             val roundResult = game.calculateNumbers(numbers)
             OutputView.printRoundResult(roundResult)
-            if(isGameEnd(roundResult.second, game)) break
+            if (isGameEnd(roundResult.second, game)) break
         }
     }
 
@@ -38,8 +38,8 @@ class GameController {
         val value = InputView.inputNumbers(InputMessage.RESULT_GAME_END.toString())
         InputValidator.validateResetNumber(value)
 
-        if(value.toInt() == 1) game.generateNumbers()
-        else if(value.toInt() == 2) return true
+        if (value.toInt() == 1) game.generateNumbers()
+        else if (value.toInt() == 2) return true
         return false
     }
 }
