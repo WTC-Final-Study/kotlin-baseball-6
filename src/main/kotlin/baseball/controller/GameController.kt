@@ -16,7 +16,7 @@ class GameController {
             val numbers = inputAndValidateNumbers()
             val roundResult = game.calculateNumbers(numbers)
             OutputView.printRoundResult(roundResult)
-            if(isGameEnd(roundResult.first, game)) break
+            if(isGameEnd(roundResult.second, game)) break
         }
     }
 

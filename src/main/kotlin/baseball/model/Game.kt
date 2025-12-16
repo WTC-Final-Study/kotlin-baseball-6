@@ -27,8 +27,4 @@ class Game() {
 
         return Pair(ball, strike)
     }
-
-    fun endGame() {
-
-    }
 }
