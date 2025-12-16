@@ -1,5 +1,6 @@
 package baseball.controller
 
+import baseball.constant.InputMessage
 import baseball.constant.OutputMessage
 import baseball.model.Game
 import baseball.model.GameStatus
@@ -10,15 +11,12 @@ import baseball.view.OutputView
 class GameController {
     fun run() {
         OutputView.printMessage(OutputMessage.GAME_START.toString())
-        var status = GameStatus.START
         val game = startGame()
-        while (status == GameStatus.START) {
+        while (true) {
             val numbers = inputAndValidateNumbers()
             val roundResult = game.calculateNumbers(numbers)
             OutputView.printRoundResult(roundResult)
-            if(roundResult.first == 3) {
-
-            }
+            if(isGameEnd(roundResult.first, game)) break
         }
     }
 
@@ -29,8 +27,19 @@ class GameController {
     }
 
     private fun inputAndValidateNumbers(): String {
-        val numbers = InputView.inputNumbers()
+        val numbers = InputView.inputNumbers(InputMessage.NUMBER.toString())
         InputValidator.validateNumbers(numbers)
         return numbers
+    }
+
+    private fun isGameEnd(strike: Int, game: Game): Boolean {
+        if (strike != 3) return false
+
+        val value = InputView.inputNumbers(InputMessage.RESULT_GAME_END.toString())
+        InputValidator.validateResetNumber(value)
+
+        if(value.toInt() == 1) game.generateNumbers()
+        else if(value.toInt() == 2) return true
+        return false
     }
 }

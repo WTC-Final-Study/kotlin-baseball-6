@@ -17,7 +17,6 @@ object OutputView {
             println("${ball}볼 ${strike}스트라이크")
             if(strike == 3) {
                 println(OutputMessage.RESULT_STRIKE_OUT.toString())
-                println(OutputMessage.RESULT_GAME_END.toString())
             }
         }
     }

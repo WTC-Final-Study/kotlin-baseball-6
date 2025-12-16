@@ -5,8 +5,8 @@ import camp.nextstep.edu.missionutils.Console
 
 object InputView {
 
-    fun inputNumbers(): String {
-        print(InputMessage.NUMBER.toString())
+    fun inputNumbers(text: String): String {
+        print(text)
         return Console.readLine()
     }
 }
